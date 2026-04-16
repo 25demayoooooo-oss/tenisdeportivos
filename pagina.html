@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VolyBasket - Venta de tenis deportivos para volleyball y basketball. Envía tu pedido directamente por WhatsApp al 74445257">
+    <title>VolyBasket • Tenis Deportivos Volleyball &amp; Basketball</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --tw-color-primary: #f59e0b;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .tailwind-ready * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(90deg, #1e3a8a 0%, #f59e0b 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(245 158 11);
+        }
+
+        .whatsapp-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .modal {
+            animation: modalPop 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="tailwind-ready">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-orange-500 rounded-2xl flex items-center justify-center text-white text-3xl shadow-inner">
+                        🏐
+                    </div>
+                    <h1 class="logo-font text-3xl font-semibold tracking-tighter text-gray-900">VolyBasket</h1>
+                    <span class="text-xs font-medium bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full mt-1">VOLLEY • BASKET</span>
+                </div>
+
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex items-center gap-8 text-gray-700 font-medium">
+                    <a href="#inicio" class="hover:text-orange-500">Inicio</a>
+                    <a href="#productos" class="hover:text-orange-500">Productos</a>
+                    <a href="#nosotros" class="hover:text-orange-500">Nosotros</a>
+                    <a href="#contacto" class="hover:text-orange-500">Contacto</a>
+                </div>
+
+                <!-- Botón WhatsApp Navbar -->
+                <div class="flex items-center gap-3">
+                    <a onclick="abrirWhatsAppDirecto()" 
+                       class="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-3xl font-semibold text-sm shadow-md">
+                        <span class="text-xl">📱</span>
+                        <span>WhatsApp</span>
+                        <span class="font-mono text-xs bg-green-600 px-2 py-px rounded-2xl">74445257</span>
+                    </a>
+
+                    <!-- Menú móvil -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 flex items-center justify-center text-3xl text-gray-700">
+                        ☰
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t px-6 py-4">
+            <div class="flex flex-col gap-4 text-gray-700 font-medium">
+                <a href="#inicio" onclick="toggleMobileMenu()" class="py-2">Inicio</a>
+                <a href="#productos" onclick="toggleMobileMenu()" class="py-2">Productos</a>
+                <a href="#nosotros" onclick="toggleMobileMenu()" class="py-2">Nosotros</a>
+                <a href="#contacto" onclick="toggleMobileMenu()" class="py-2">Contacto</a>
+                <div class="pt-4 border-t">
+                    <a onclick="toggleMobileMenu();abrirWhatsAppDirecto()" 
+                       class="flex justify-center items-center gap-2 bg-green-500 text-white py-3 rounded-3xl font-semibold">
+                        📱 Enviar pedido por WhatsApp al 74445257
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero-bg text-white min-h-screen flex items-center relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/20 text-white text-sm font-medium px-5 py-2 rounded-3xl backdrop-blur-md">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+                    </span>
+                    ENVÍO INMEDIATO A TODO EL PAÍS
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-semibold tracking-tighter leading-none logo-font">
+                    TENIS QUE <span class="text-orange-300">DOMINAN</span> LA CANCHA
+                </h1>
+                
+                <p class="text-2xl md:text-3xl font-light max-w-lg">
+                    Volleyball y Basketball.<br>
+                    Calidad profesional a precio justo.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="mostrarModalPedido()" 
+                            class="flex-1 md:flex-none bg-white text-orange-600 hover:bg-orange-100 font-semibold text-xl px-10 py-5 rounded-3xl flex items-center justify-center gap-3 shadow-xl">
+                        <span>🚀</span>
+                        <span>ENVIAR PEDIDO POR WHATSAPP</span>
+                    </button>
+                    
+                    <a href="#productos" 
+                       class="flex-1 md:flex-none border-2 border-white text-white hover:bg-white/10 font-semibold text-xl px-10 py-5 rounded-3xl flex items-center justify-center gap-3">
+                        VER MODELOS
+                    </a>
+                </div>
+                
+                <div class="flex items-center gap-8 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="text-4xl">🏐</span>
+                        <div>
+                            <div class="font-semibold">Volleyball</div>
+                            <div class="text-white/70">Spike • Jump • Block</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-4xl">🏀</span>
+                        <div>
+                            <div class="font-semibold">Basketball</div>
+                            <div class="text-white/70">Slam • Dunk • Court</div>
+                        </div>
+                    </div>
+                    <div class="text-white/70 text-xs leading-tight">
+                        Más de 1.200<br>
+                        <span class="font-semibold text-white">atletas felices</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Visual Hero -->
+            <div class="hidden md:flex justify-center relative">
+                <div class="relative">
+                    <div class="w-80 h-80 bg-white/10 backdrop-blur-3xl rounded-[4rem] rotate-12 shadow-2xl flex items-center justify-center text-[180px] border border-white/30">
+                        🏐
+                    </div>
+                    <div class="absolute -top-12 -right-12 w-80 h-80 bg-white/10 backdrop-blur-3xl rounded-[4rem] -rotate-12 shadow-2xl flex items-center justify-center text-[180px] border border-white/30">
+                        🏀
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center text-white text-center">
+                        <div class="text-6xl font-bold logo-font tracking-tighter drop-shadow-2xl">
+                            74445257
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 flex flex-col items-center text-white/70 text-xs">
+            DESLIZA PARA VER MÁS
+            <div class="w-6 h-10 border-2 border-white/70 rounded-3xl flex items-center justify-center mt-2">
+                <div class="w-1 h-3 bg-white/70 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="px-4 py-1 bg-orange-100 text-orange-600 text-sm font-medium rounded-3xl">CATÁLOGO 2026</span>
+                    <h2 class="text-5xl font-semibold tracking-tight mt-3">Nuestros Tenis Deportivos</h2>
+                    <p class="text-gray-600 mt-2 text-xl">Diseñados para volar en volleyball y dominar en basketball</p>
+                </div>
+                <a onclick="mostrarModalPedido()" 
+                   class="hidden md:flex items-center gap-2 text-orange-600 hover:text-orange-700 font-medium">
+                    Ver todos los modelos →
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Producto 1 -->
+                <div class="card-hover bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-md">
+                    <div class="h-56 bg-gradient-to-br from-blue-500 to-sky-400 flex items-center justify-center text-8xl">
+                        🏐
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest bg-blue-100 text-blue-700 px-3 py-1 rounded-2xl">VOLLEYBALL</span>
+                                <h3 class="text-2xl font-semibold mt-2">Spike Elite Pro</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-3xl font-bold text-orange-500">$89</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mt-2 text-sm">Suela antideslizante • Amortiguación máxima • Ligero como una pluma</p>
+                        <div onclick="pedirProducto(1)" 
+                             class="mt-6 w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-3xl font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                            <span>📱 Pedir por WhatsApp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="card-hover bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-md">
+                    <div class="h-56 bg-gradient-to-br from-amber-400 to-yellow-500 flex items-center justify-center text-8xl">
+                        🏐
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest bg-amber-100 text-amber-700 px-3 py-1 rounded-2xl">VOLLEYBALL</span>
+                                <h3 class="text-2xl font-semibold mt-2">Jump Air Max</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-3xl font-bold text-orange-500">$75</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mt-2 text-sm">Tecnología Air • Máximo salto • Ideal para bloqueos</p>
+                        <div onclick="pedirProducto(2)" 
+                             class="mt-6 w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-3xl font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                            <span>📱 Pedir por WhatsApp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="card-hover bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-md">
+                    <div class="h-56 bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center text-8xl">
+                        🏀
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest bg-red-100 text-red-700 px-3 py-1 rounded-2xl">BASKETBALL</span>
+                                <h3 class="text-2xl font-semibold mt-2">Slam Dunk King</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-3xl font-bold text-orange-500">$99</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mt-2 text-sm">Suela con agarre extremo • Soporte para cortes rápidos</p>
+                        <div onclick="pedirProducto(3)" 
+                             class="mt-6 w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-3xl font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                            <span>📱 Pedir por WhatsApp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="card-hover bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-md">
+                    <div class="h-56 bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-8xl">
+                        🏀
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest bg-purple-100 text-purple-700 px-3 py-1 rounded-2xl">BASKETBALL</span>
+                                <h3 class="text-2xl font-semibold mt-2">Court Warrior</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-3xl font-bold text-orange-500">$79</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mt-2 text-sm">Durabilidad extrema • Transpirable • Para entrenamientos intensos</p>
+                        <div onclick="pedirProducto(4)" 
+                             class="mt-6 w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-3xl font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                            <span>📱 Pedir por WhatsApp</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POR QUÉ ELEGIRNOS -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-center text-4xl font-semibold mb-12">¿Por qué los atletas eligen VolyBasket?</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="mx-auto w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-4xl mb-6">🏆</div>
+                    <h3 class="font-semibold text-xl">Calidad profesional</h3>
+                    <p class="text-gray-600 mt-3">Materiales premium usados por equipos universitarios y ligas amateurs.</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-4xl mb-6">⚡</div>
+                    <h3 class="font-semibold text-xl">Envío en 24-48h</h3>
+                    <p class="text-gray-600 mt-3">Recibe tus tenis en tu puerta. Paga contra entrega o transferencia.</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-4xl mb-6">🔄</div>
+                    <h3 class="font-semibold text-xl">Garantía 90 días</h3>
+                    <p class="text-gray-600 mt-3">Si no te gusta el ajuste, te cambiamos o devolvemos tu dinero.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-center text-4xl font-semibold mb-12">Lo que dicen nuestros jugadores</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-3xl">
+                    <p class="italic text-lg">"Los Spike Elite me dieron +12 cm de salto. ¡Impresionante agarre en la cancha de volleyball!"</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-200 rounded-2xl flex items-center justify-center text-2xl">🏐</div>
+                        <div>
+                            <div class="font-semibold">María López</div>
+                            <div class="text-xs text-gray-500">Capitana - Club Universitario Volleyball</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-3xl">
+                    <p class="italic text-lg">"Los Slam Dunk King son los mejores tenis de basketball que he tenido. Cómodos desde el primer uso."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-red-200 rounded-2xl flex items-center justify-center text-2xl">🏀</div>
+                        <div>
+                            <div class="font-semibold">Carlos Mendoza</div>
+                            <div class="text-xs text-gray-500">Jugador - Liga Municipal Basketball</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-3xl">
+                    <p class="italic text-lg">"Pedí por WhatsApp a las 9am y a las 4pm ya los tenía en casa. Servicio increíble."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-amber-200 rounded-2xl flex items-center justify-center text-2xl">⭐</div>
+                        <div>
+                            <div class="font-semibold">Laura Vargas</div>
+                            <div class="text-xs text-gray-500">Atleta amateur</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LLAMADO A ACCIÓN FINAL + MODAL -->
+    <section id="contacto" class="py-20 bg-gradient-to-r from-orange-500 to-amber-600 text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-semibold mb-6">¿Listo para dominar la cancha?</h2>
+            <p class="text-2xl mb-10 max-w-xl mx-auto">Elige tu modelo favorito y envía tu pedido directamente por WhatsApp al <span class="font-mono font-bold text-4xl">74445257</span></p>
+            
+            <button onclick="mostrarModalPedido()" 
+                    class="mx-auto flex items-center justify-center gap-4 bg-white text-orange-600 text-2xl font-semibold px-14 py-7 rounded-3xl shadow-2xl hover:scale-105">
+                <span class="text-4xl">📱</span>
+                ENVIAR PEDIDO AHORA
+                <span class="text-xl">→</span>
+            </button>
+            
+            <p class="text-sm mt-8 opacity-75">Respuesta en menos de 5 minutos • Pago contra entrega disponible</p>
+        </div>
+    </section>
+
+    <!-- MODAL PEDIDO PERSONALIZADO -->
+    <div id="modalPedido" onclick="if(event.target===this)cerrarModal()" 
+         class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999] p-4">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="px-8 pt-8 pb-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-3xl font-semibold text-gray-900">Haz tu pedido</h3>
+                    <button onclick="cerrarModal()" class="text-4xl text-gray-400 hover:text-gray-600">×</button>
+                </div>
+                
+                <form id="formPedido" onsubmit="enviarPedido(event)">
+                    <div class="space-y-6">
+                        <!-- Nombre -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tu nombre completo</label>
+                            <input type="text" id="nombre" required 
+                                   class="w-full px-5 py-4 rounded-3xl border border-gray-200 focus:border-orange-300 outline-none text-lg"
+                                   placeholder="Juan Pérez">
+                        </div>
+
+                        <!-- Producto -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Producto que deseas</label>
+                            <select id="producto" required class="w-full px-5 py-4 rounded-3xl border border-gray-200 focus:border-orange-300 outline-none text-lg">
+                                <option value="">Selecciona un modelo...</option>
+                                <option value="Spike Elite Pro (Volleyball) - $89">Spike Elite Pro (Volleyball) - $89</option>
+                                <option value="Jump Air Max (Volleyball) - $75">Jump Air Max (Volleyball) - $75</option>
+                                <option value="Slam Dunk King (Basketball) - $99">Slam Dunk King (Basketball) - $99</option>
+                                <option value="Court Warrior (Basketball) - $79">Court Warrior (Basketball) - $79</option>
+                                <option value="Otro modelo / Consulta">Otro modelo / Consulta</option>
+                            </select>
+                        </div>
+
+                        <!-- Talla -->
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Talla (EU)</label>
+                                <select id="talla" required class="w-full px-5 py-4 rounded-3xl border border-gray-200 focus:border-orange-300 outline-none text-lg">
+                                    <option value="">Selecciona</option>
+                                    <option value="38">38</option>
+                                    <option value="39">39</option>
+                                    <option value="40">40</option>
+                                    <option value="41">41</option>
+                                    <option value="42">42</option>
+                                    <option value="43">43</option>
+                                    <option value="44">44</option>
+                                    <option value="45">45</option>
+                                    <option value="46">46</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Cantidad -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Cantidad</label>
+                                <input type="number" id="cantidad" value="1" min="1" 
+                                       class="w-full px-5 py-4 rounded-3xl border border-gray-200 focus:border-orange-300 outline-none text-lg text-center">
+                            </div>
+                        </div>
+
+                        <!-- Mensaje adicional -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Mensaje adicional (opcional)</label>
+                            <textarea id="mensaje" rows="3" 
+                                      class="w-full px-5 py-4 rounded-3xl border border-gray-200 focus:border-orange-300 outline-none text-lg"
+                                      placeholder="Ej: Quiero color negro y envío a La Paz..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Botón enviar -->
+                    <button type="submit"
+                            class="mt-8 w-full bg-green-500 hover:bg-green-600 text-white py-6 text-2xl font-semibold rounded-3xl flex items-center justify-center gap-3 shadow-lg">
+                        <span class="text-3xl">📱</span>
+                        ENVIAR PEDIDO POR WHATSAPP
+                        <span id="numeroDisplay" class="font-mono text-xl bg-green-600 px-4 rounded-2xl">74445257</span>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="bg-gray-50 px-8 py-5 text-center text-xs text-gray-500 flex items-center justify-center gap-2">
+                <span>🔒</span>
+                Tu información está segura • Se abrirá WhatsApp automáticamente
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING WHATSAPP -->
+    <a onclick="abrirWhatsAppDirecto()" 
+       class="whatsapp-float fixed bottom-8 right-8 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-5xl shadow-2xl z-[99999] hover:scale-110">
+        📱
+    </a>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 bg-orange-500 rounded-2xl flex items-center justify-center text-3xl">🏐</div>
+                    <div class="logo-font text-3xl">VolyBasket</div>
+                </div>
+                
+                <div class="text-center md:text-left text-gray-400 text-sm">
+                    © 2026 VolyBasket • Todos los derechos reservados<br>
+                    Tenis deportivos premium para volleyball y basketball
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <a onclick="abrirWhatsAppDirecto()" class="flex items-center justify-center bg-green-500 text-white px-6 h-12 rounded-3xl text-sm font-medium">
+                        74445257
+                    </a>
+                    <div class="text-xs text-gray-400">
+                        Haz tu pedido<br>
+                        <span class="text-green-400">24/7 por WhatsApp</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Inicializa Tailwind y configura la página completa
+         */
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {
+                                colors: {
+                                    primary: '#f59e0b'
+                                }
+                            }
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme: {
+                    extend: {},
+                },
+            }
+        }
+
+        /**
+         * Abre WhatsApp directamente con mensaje genérico
+         */
+        function abrirWhatsAppDirecto() {
+            const phone = '59174445257' // Número completo con código de país (Bolivia)
+            const message = encodeURIComponent(
+                '¡Hola! Quiero hacer un pedido de tenis deportivos de VolyBasket. ¿Me puedes ayudar?'
+            )
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank')
+        }
+
+        /**
+         * Muestra el modal de pedido personalizado
+         */
+        function mostrarModalPedido() {
+            const modal = document.getElementById('modalPedido')
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+
+        /**
+         * Cierra el modal
+         */
+        function cerrarModal() {
+            const modal = document.getElementById('modalPedido')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        /**
+         * Envía el pedido a través de WhatsApp con los datos del formulario
+         */
+        function enviarPedido(e) {
+            e.preventDefault()
+            
+            const nombre = document.getElementById('nombre').value.trim()
+            const producto = document.getElementById('producto').value
+            const talla = document.getElementById('talla').value
+            const cantidad = document.getElementById('cantidad').value
+            const mensajeExtra = document.getElementById('mensaje').value.trim()
+            
+            const phone = '59174445257'
+            
+            let textoPedido = `¡Hola VolyBasket! 👋\n\n`
+            textoPedido += `Soy *${nombre}* y quiero hacer el siguiente pedido:\n\n`
+            textoPedido += `🛒 *Producto:* ${producto}\n`
+            textoPedido += `📏 *Talla:* ${talla}\n`
+            textoPedido += `🔢 *Cantidad:* ${cantidad}\n`
+            
+            if (mensajeExtra) {
+                textoPedido += `📝 *Nota adicional:* ${mensajeExtra}\n`
+            }
+            
+            textoPedido += `\n✅ Por favor confirma disponibilidad y dime el total.`
+            
+            const encodedMessage = encodeURIComponent(textoPedido)
+            window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank')
+            
+            // Cierra el modal después de abrir WhatsApp
+            setTimeout(() => {
+                cerrarModal()
+                // Resetear formulario
+                document.getElementById('formPedido').reset()
+            }, 800)
+        }
+
+        /**
+         * Pedir un producto específico desde las tarjetas (prellenado)
+         */
+        function pedirProducto(id) {
+            const productos = {
+                1: 'Spike Elite Pro (Volleyball) - $89',
+                2: 'Jump Air Max (Volleyball) - $75',
+                3: 'Slam Dunk King (Basketball) - $99',
+                4: 'Court Warrior (Basketball) - $79'
+            }
+            
+            mostrarModalPedido()
+            
+            // Pequeño delay para que el modal se abra primero
+            setTimeout(() => {
+                const selectProducto = document.getElementById('producto')
+                selectProducto.value = productos[id] || ''
+            }, 300)
+        }
+
+        /**
+         * Toggle del menú móvil
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            menu.classList.toggle('hidden')
+        }
+
+        /**
+         * Inicialización principal de la página
+         */
+        window.onload = function() {
+            // Inicializar Tailwind
+            initializeTailwind()
+            
+            console.log('%c✅ Página VolyBasket cargada correctamente. Botón WhatsApp 74445257 listo para enviar pedidos.', 'color:#f59e0b; font-family:monospace;')
+            
+            // Mensaje de bienvenida en consola para el desarrollador
+            console.log('%cEsta página web está 100% funcional en un solo archivo. ¡Solo copia y pega!', 'color:#10b981; font-weight:bold')
+        }
+    </script>
+</body>
+</html>
